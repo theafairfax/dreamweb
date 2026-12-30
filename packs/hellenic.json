@@ -1,0 +1,360 @@
+{
+  "id": "hellenic",
+  "name": "Hellenic Mythology",
+  "version": "0.1.0",
+  "description": "A small, curated gallery of Greek narratives. Interpretations are illustrative perspectives, not definitive meanings. Entries contain original summaries and links to source texts.",
+  "entries": [
+    {
+      "id": "orpheus",
+      "title": "Orpheus and Eurydice",
+      "summary": "Orpheus ventures into the underworld seeking Eurydice. Permitted to lead her home on the condition that he does not look back, he turns before they emerge and loses her.",
+      "reading": "A lens on longing, loss, trust, and the fragility of return.",
+      "objects": [
+        "staircase",
+        "cave",
+        "darkness",
+        "music"
+      ],
+      "characters": [
+        "lover",
+        "beloved",
+        "guide"
+      ],
+      "themes": [
+        "loss",
+        "love",
+        "trust",
+        "longing"
+      ],
+      "narrative": [
+        "descent",
+        "prohibition",
+        "return",
+        "looking back"
+      ],
+      "affect": [
+        "grief",
+        "longing",
+        "fear"
+      ],
+      "sourceTitle": "Ovid, Metamorphoses, Book X",
+      "sourceUrl": "https://www.gutenberg.org/ebooks/21765"
+    },
+    {
+      "id": "persephone",
+      "title": "Persephone and Demeter",
+      "summary": "Persephone's time in the underworld and her reunion with Demeter explain the alternating seasons of fertility and absence.",
+      "reading": "A lens on separation, cyclic return, transformation, and grief.",
+      "objects": [
+        "flowers",
+        "earth",
+        "field",
+        "underworld"
+      ],
+      "characters": [
+        "mother",
+        "daughter",
+        "beloved"
+      ],
+      "themes": [
+        "loss",
+        "transformation",
+        "separation",
+        "renewal"
+      ],
+      "narrative": [
+        "descent",
+        "return",
+        "reunion",
+        "abduction"
+      ],
+      "affect": [
+        "grief",
+        "longing",
+        "hope"
+      ],
+      "sourceTitle": "Homeric Hymn to Demeter",
+      "sourceUrl": "https://www.gutenberg.org/ebooks/16338"
+    },
+    {
+      "id": "theseus",
+      "title": "Theseus and the Minotaur",
+      "summary": "Theseus enters the labyrinth, confronts the Minotaur, and retraces his path using Ariadne's thread.",
+      "reading": "A lens on disorientation, guidance, confrontation, and finding a way home.",
+      "objects": [
+        "labyrinth",
+        "thread",
+        "maze",
+        "door"
+      ],
+      "characters": [
+        "monster",
+        "guide",
+        "hero"
+      ],
+      "themes": [
+        "fear",
+        "courage",
+        "guidance",
+        "identity"
+      ],
+      "narrative": [
+        "journey",
+        "confrontation",
+        "escape",
+        "return"
+      ],
+      "affect": [
+        "fear",
+        "hope",
+        "wonder"
+      ],
+      "sourceTitle": "Plutarch, Life of Theseus",
+      "sourceUrl": "https://www.gutenberg.org/ebooks/674"
+    },
+    {
+      "id": "icarus",
+      "title": "Daedalus and Icarus",
+      "summary": "Daedalus makes wings of feathers and wax for their escape. Icarus flies too near the sun, and the wings fail.",
+      "reading": "A lens on aspiration, risk, boundaries, and the cost of disregard.",
+      "objects": [
+        "wings",
+        "sun",
+        "ocean",
+        "sky"
+      ],
+      "characters": [
+        "father",
+        "son"
+      ],
+      "themes": [
+        "freedom",
+        "ambition",
+        "limits",
+        "loss"
+      ],
+      "narrative": [
+        "escape",
+        "flight",
+        "fall",
+        "prohibition"
+      ],
+      "affect": [
+        "wonder",
+        "fear",
+        "grief"
+      ],
+      "sourceTitle": "Ovid, Metamorphoses, Book VIII",
+      "sourceUrl": "https://www.gutenberg.org/ebooks/21765"
+    },
+    {
+      "id": "narcissus",
+      "title": "Narcissus and Echo",
+      "summary": "Echo can repeat others' words; Narcissus is captivated by his own reflection in the water, unable to grasp the figure he sees.",
+      "reading": "A lens on recognition, projection, desire, and unattainable images.",
+      "objects": [
+        "mirror",
+        "water",
+        "pool",
+        "reflection"
+      ],
+      "characters": [
+        "stranger",
+        "beloved"
+      ],
+      "themes": [
+        "identity",
+        "desire",
+        "alienation",
+        "longing"
+      ],
+      "narrative": [
+        "search",
+        "recognition",
+        "transformation"
+      ],
+      "affect": [
+        "longing",
+        "sadness",
+        "wonder"
+      ],
+      "sourceTitle": "Ovid, Metamorphoses, Book III",
+      "sourceUrl": "https://www.gutenberg.org/ebooks/21765"
+    },
+    {
+      "id": "prometheus",
+      "title": "Prometheus and Fire",
+      "summary": "Prometheus brings fire to humanity against Zeus's will and endures punishment for his transgression.",
+      "reading": "A lens on invention, defiance, sacrifice, and forbidden gifts.",
+      "objects": [
+        "fire",
+        "chain",
+        "mountain",
+        "light"
+      ],
+      "characters": [
+        "authority",
+        "rebel",
+        "hero"
+      ],
+      "themes": [
+        "knowledge",
+        "freedom",
+        "punishment",
+        "power"
+      ],
+      "narrative": [
+        "theft",
+        "transgression",
+        "punishment",
+        "liberation"
+      ],
+      "affect": [
+        "anger",
+        "hope",
+        "fear"
+      ],
+      "sourceTitle": "Aeschylus, Prometheus Bound",
+      "sourceUrl": "https://www.gutenberg.org/ebooks/27458"
+    },
+    {
+      "id": "pandora",
+      "title": "Pandora and the Jar",
+      "summary": "Pandora opens a vessel that releases troubles upon the world, while hope remains within.",
+      "reading": "A lens on curiosity, consequence, uncertainty, and hope.",
+      "objects": [
+        "box",
+        "jar",
+        "key",
+        "door"
+      ],
+      "characters": [
+        "stranger",
+        "woman"
+      ],
+      "themes": [
+        "curiosity",
+        "prohibition",
+        "knowledge",
+        "hope"
+      ],
+      "narrative": [
+        "discovery",
+        "opening",
+        "transgression"
+      ],
+      "affect": [
+        "fear",
+        "hope",
+        "wonder"
+      ],
+      "sourceTitle": "Hesiod, Works and Days",
+      "sourceUrl": "https://www.gutenberg.org/ebooks/348"
+    },
+    {
+      "id": "odysseus",
+      "title": "Odysseus's Homecoming",
+      "summary": "After the Trojan War, Odysseus navigates unknown seas, deceptive appearances, monsters, and temptation on a long journey home.",
+      "reading": "A lens on identity, resilience, wandering, and homecoming.",
+      "objects": [
+        "ocean",
+        "ship",
+        "island",
+        "house"
+      ],
+      "characters": [
+        "stranger",
+        "monster",
+        "lover",
+        "guide"
+      ],
+      "themes": [
+        "identity",
+        "home",
+        "memory",
+        "temptation"
+      ],
+      "narrative": [
+        "journey",
+        "escape",
+        "return",
+        "recognition"
+      ],
+      "affect": [
+        "longing",
+        "fear",
+        "hope"
+      ],
+      "sourceTitle": "Homer, Odyssey",
+      "sourceUrl": "https://www.gutenberg.org/ebooks/1727"
+    },
+    {
+      "id": "sisyphus",
+      "title": "Sisyphus and the Stone",
+      "summary": "Sisyphus must roll a stone up a hill, only to watch it fall again and begin the task anew.",
+      "reading": "A lens on repetition, struggle, defiance, and endurance.",
+      "objects": [
+        "stone",
+        "mountain",
+        "hill"
+      ],
+      "characters": [
+        "authority",
+        "prisoner"
+      ],
+      "themes": [
+        "repetition",
+        "absurdity",
+        "punishment",
+        "endurance"
+      ],
+      "narrative": [
+        "ascent",
+        "fall",
+        "repetition"
+      ],
+      "affect": [
+        "frustration",
+        "sadness",
+        "defiance"
+      ],
+      "sourceTitle": "Homer, Odyssey, Book XI",
+      "sourceUrl": "https://www.gutenberg.org/ebooks/1727"
+    },
+    {
+      "id": "athena",
+      "title": "Athena and Arachne",
+      "summary": "Arachne challenges Athena in weaving. Their contest becomes a struggle over skill, power, and the right to represent truth.",
+      "reading": "A lens on artistry, pride, conflict, power, and metamorphosis.",
+      "objects": [
+        "thread",
+        "cloth",
+        "loom",
+        "web"
+      ],
+      "characters": [
+        "artist",
+        "authority",
+        "rival"
+      ],
+      "themes": [
+        "art",
+        "power",
+        "identity",
+        "transformation"
+      ],
+      "narrative": [
+        "contest",
+        "confrontation",
+        "transformation"
+      ],
+      "affect": [
+        "anger",
+        "wonder",
+        "fear"
+      ],
+      "sourceTitle": "Ovid, Metamorphoses, Book VI",
+      "sourceUrl": "https://www.gutenberg.org/ebooks/21765"
+    }
+  ]
+}
