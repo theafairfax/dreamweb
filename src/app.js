@@ -1,3 +1,4 @@
+import { archive } from "./archive.js";
 import { splitJournal, extract, validDate } from "./documents.js";
 import { suggest } from "./engine.js";
 import { atlas } from "./atlas.js";
@@ -598,7 +599,17 @@ $("#focus").onchange = (e) => {
 $("#lens").onchange = (e) => {
   if (commit({ activePack: e.target.value })) renderAll();
 };
-function renderWeb() {
+let whole = false;
+$("#whole").onclick = () => {
+  whole = true;
+  renderWeb();
+};
+$("#single").onclick = () => {
+  whole = false;
+  renderWeb();
+};
+$("#pattern").onchange = () => renderWeb();
+function renderWeb(entryId) {
   stop();
   if ($("#tab-web").hidden) return;
   const pack = activePack();
@@ -627,7 +638,35 @@ function renderWeb() {
   );
   $("#exit").hidden = !demo;
   $("#drift").textContent = moving ? "Pause motion" : "Enable motion";
+  $("#whole").setAttribute("aria-pressed", String(whole));
+  $("#single").setAttribute("aria-pressed", String(!whole));
+  $("#focus").hidden = $("#drift").hidden = whole;
+  $("#pattern").hidden = !whole;
+  $("#lens").hidden = whole && $("#pattern").value !== "stories";
+  $(".graph-legend").hidden = whole;
+  $("#readings").textContent = whole ? "PATTERNS" : "READINGS";
+  $("#caption").textContent = whole
+    ? "RECURRENCE OVER TIME"
+    : "PERSONAL MYTHOLOGY / ARCHIVE PORTRAIT";
+  if (whole) {
+    stop = () => {};
+    archive({
+      dreams,
+      pack,
+      weights: state.weights,
+      demo,
+      mode: $("#pattern").value,
+      open: (id, story) => {
+        whole = false;
+        focusId = id;
+        renderWeb(story);
+        $("#tab-web .launch").scrollIntoView();
+      },
+    });
+    return;
+  }
   stop = atlas({
+    entryId,
     dreams,
     current,
     pack,

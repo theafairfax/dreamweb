@@ -868,3 +868,73 @@ input[type="checkbox"] {
 #notice {
   line-height: 1.6;
 }
+.scope {
+  display: flex;
+  border: 1px solid #585064;
+}
+.scope button {
+  background: transparent;
+  color: var(--text);
+  padding: 11px 14px;
+  border: 0;
+}
+.scope button[aria-pressed="true"] {
+  background: var(--gold);
+  color: #181620;
+}
+.connection[aria-pressed="true"] {
+  border-color: var(--gold);
+}
+.linked-dreams,
+.directory {
+  max-height: 190px;
+  overflow: auto;
+}
+.linked-dreams button,
+.directory button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  padding: 9px;
+}
+.directory {
+  margin: 12px;
+}
+.directory summary {
+  margin-bottom: 10px;
+}
+.directory .linked {
+  color: var(--violet);
+}
+.period-row {
+  display: grid;
+  grid-template-columns: 85px 1fr minmax(105px, auto);
+  align-items: center;
+  gap: 10px;
+  font-variant-numeric: tabular-nums;
+  margin: 14px 0;
+  font-size: 12px;
+}
+.period-track {
+  background: #353243;
+}
+.period-track div {
+  height: 9px;
+  background: var(--green);
+}
+.graph-area svg.archive-chart {
+  min-width: 360px;
+}
+@media (max-width: 450px) {
+  .graph-area svg.archive-chart {
+    min-width: 0;
+  }
+  .period-row {
+    grid-template-columns: 58px 1fr auto;
+  }
+}
+.launch > .scope {
+  flex: 0 0 auto;
+}

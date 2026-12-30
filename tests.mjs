@@ -34,3 +34,30 @@ assert.deepEqual(
 assert.equal(splitJournal("11/02/2016\nHello", "MDY")[0].date, "2016-11-02");
 assert.equal(splitJournal("Undated")[0].date, "");
 console.log("Pack, scoring, suggestion and date checks passed.");
+import { patterns } from "./src/archive.js";
+const journal = [
+  { id: "2", date: "2026-01-02", themes: ["Loss", "loss"], objects: ["bus"] },
+  { id: "1", date: "2026-01-01", themes: ["loss"], objects: ["ship"] },
+  { id: "3", date: "2026-01-03", characters: ["loss"] },
+];
+const summary = patterns(journal, "all");
+assert.deepEqual(
+  summary.ordered.map((d) => d.id),
+  ["1", "2", "3"],
+);
+assert.equal(journal[0].id, "2");
+assert.deepEqual(
+  summary.rows.map((r) => [r.name, r.hits.size]),
+  [["loss", 2]],
+);
+assert.equal(patterns(journal, "characters").rows.length, 0);
+const lens = {
+  name: "Travel",
+  entries: [{ id: "crossing", title: "Crossing", objects: ["ship"] }],
+};
+const [story] = patterns(journal, "stories", lens, { objects: 100 }).rows;
+assert.equal(story.hits.size, 2);
+assert(story.hits.get(0) > story.hits.get(1));
+assert.equal(patterns(journal, "stories", lens, {}).rows.length, 0);
+assert.equal(patterns([], "all").rows.length, 0);
+console.log("Archive checks passed.");

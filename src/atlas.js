@@ -28,6 +28,7 @@ function evidence(c, w) {
   });
 }
 export function atlas({
+  entryId,
   dreams,
   current,
   pack,
@@ -376,7 +377,9 @@ export function atlas({
     };
     draw(performance.now());
   }
-  select(0, "dream");
+  const target = rows.findIndex((c) => c.entryId === entryId);
+  if (target >= 0) select(target);
+  else select(0, "dream");
   let time = performance.now(),
     last = time;
   function tick(t) {

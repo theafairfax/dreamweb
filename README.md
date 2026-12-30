@@ -2,7 +2,7 @@
 
 **An open instrument for exploring dreams through cultural lenses.**
 
-DreamWeb v0.2 is an experimental, local-first browser application by the Dream Interpretation Club of Alabama (DICoA). It invites people to journal dreams, annotate motifs, explore an interactive connection web, and compare their experiences with independently curated interpretive **packs**. Associations are invitations to reflection, **not objective psychological findings**.
+DreamWeb v0.3 is an experimental, local-first browser application by the Dream Interpretation Club of Alabama (DICoA). It invites people to journal dreams, annotate motifs, explore an interactive connection web, and compare their experiences with independently curated interpretive **packs**. Associations are invitations to reflection, **not objective psychological findings**.
 
 ## Run it
 
@@ -90,3 +90,13 @@ This is a working **alpha scaffold**, not a diagnostic tool, a validated dream i
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+## Whole journal (v0.3)
+
+Go to **The Web → Whole journal**. Every dream has a violet point, clockwise in date order, including dreams without matches. Select a point or use the numbered directory to open it. Inner nodes count distinct dreams. The graph shows up to six patterns at once. Select any other recurring pattern from the side panel to bring it into view.
+
+- **Recurring tags** groups exact normalized annotations by category. A tag must appear in at least two dreams in the same category. Repetition within one entry counts once. This view works independently of story packs.
+- **Pack stories** counts positive matches using the selected pack and current weights. Even a weak partial overlap can count. Select a linked dream to inspect the evidence for that story.
+- **Recurrence over time** shows matching dreams divided by all recorded dreams in each year, or month for a single year. Unrecorded periods are omitted. This describes the journal, and recording habits can affect the results.
+
+Tag indexing avoids comparing every pair of dreams. Story mode scores each dream against each story. Large custom packs can take longer. The overview stays still to preserve chronology.

@@ -24,7 +24,7 @@
         </div>
         <div class="header-right">
           <span class="status-dot"></span> LOCAL-FIRST ALPHA
-          <span class="version">v0.2</span>
+          <span class="version">v0.3</span>
         </div>
       </header>
       <nav class="tabs" aria-label="Primary">
@@ -242,6 +242,19 @@
             </div>
           </div>
           <div class="launch">
+            <div class="scope" role="group" aria-label="Atlas view">
+              <button id="whole" aria-pressed="false">Whole journal</button>
+              <button id="single" aria-pressed="true">One dream</button>
+            </div>
+            <select id="pattern" aria-label="Map connections by" hidden>
+              <option value="all">Recurring tags</option>
+              <option value="themes">Themes</option>
+              <option value="characters">Characters</option>
+              <option value="objects">Objects / places</option>
+              <option value="narrative">Narrative actions</option>
+              <option value="affect">Emotional tone</option>
+              <option value="stories">Pack stories</option>
+            </select>
             <select id="lens" aria-label="Active pack"></select
             ><select id="focus" aria-label="Center atlas on a dream"></select
             ><button id="drift" class="button secondary">Pause motion</button
@@ -266,13 +279,15 @@
               ></div>
             </div>
             <div class="panel interpretation-panel">
-              <div class="panel-heading">READINGS <span>↗</span></div>
+              <div class="panel-heading">
+                <b id="readings">READINGS</b> <span>↗</span>
+              </div>
               <div id="connection-list"></div>
             </div>
           </div>
           <section class="panel portrait">
             <div class="panel-heading">
-              PERSONAL MYTHOLOGY / ARCHIVE PORTRAIT
+              <b id="caption">PERSONAL MYTHOLOGY / ARCHIVE PORTRAIT</b>
             </div>
             <div id="portrait"></div>
           </section>
