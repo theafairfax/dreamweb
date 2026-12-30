@@ -1,0 +1,52 @@
+{
+  "id": "thresholds",
+  "name": "Thresholds",
+  "version": "1.0",
+  "description": "Four original fictional scenes about boundaries and agency. Compare these prompts with the mythology lens.",
+  "entries": [
+    {
+      "id": "crossing",
+      "title": "The last crossing",
+      "summary": "A passenger recognizes the shore only when the ferry starts pulling away.",
+      "reading": "Where does a familiar place turn unfamiliar? Who controls the journey?",
+      "objects": ["ferry", "river", "house"],
+      "characters": ["stranger", "guide"],
+      "themes": ["home", "separation"],
+      "narrative": ["crossing", "journey", "return"],
+      "affect": ["longing", "regret"]
+    },
+    {
+      "id": "rules",
+      "title": "The shifting gate",
+      "summary": "A gate opens each time a guard looks away. The rules change before anyone can pass.",
+      "reading": "Notice who sets the rules and whether you can change them.",
+      "objects": ["gate", "maze", "prison"],
+      "characters": ["authority", "guard", "monster"],
+      "themes": ["conflict", "pursuit", "punishment"],
+      "narrative": ["escape", "capture", "arrest"],
+      "affect": ["fear", "confusion"]
+    },
+    {
+      "id": "stage",
+      "title": "Under the lights",
+      "summary": "When the lights change, the audience has to move the stage.",
+      "reading": "Which parts of the scene ask you to perform, and which let you watch?",
+      "objects": ["stage", "lights", "music", "piano"],
+      "characters": ["crowd", "artist"],
+      "themes": ["responsibility", "change", "spectacle"],
+      "narrative": ["performance", "improvisation"],
+      "affect": ["wonder", "frustration"]
+    },
+    {
+      "id": "recognition",
+      "title": "The second face",
+      "summary": "A familiar voice calls from a dark doorway. A stranger steps out.",
+      "reading": "What allows you to recognize someone even after their appearance changes?",
+      "objects": ["door", "darkness", "mirror"],
+      "characters": ["stranger", "friend", "beloved"],
+      "themes": ["memory", "transformation", "identity"],
+      "narrative": ["discovery", "recognition", "reunion"],
+      "affect": ["grief", "surprise", "longing"]
+    }
+  ]
+}

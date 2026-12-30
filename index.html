@@ -1,82 +1,381 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#0c0d13">
-  <meta name="description" content="DreamWeb is an open instrument for exploring personal dreams through art, mythology, and interpretive lenses.">
-  <title>DreamWeb — An open instrument of interpretation</title>
-  <link rel="stylesheet" href="./styles.css">
-  <script type="module" src="./src/app.js"></script>
-</head>
-<body>
-  <div class="shell">
-    <header class="masthead">
-      <div class="brand">
-        <span class="brand-mark" aria-hidden="true">✧</span>
-        <div><strong>dreamweb<span class="period">.</span></strong><small>DREAM INTERPRETATION CLUB OF ALABAMA</small></div>
-      </div>
-      <div class="header-right"><span class="status-dot"></span> LOCAL-FIRST ALPHA <span class="version">v0.0.1</span></div>
-    </header>
-    <nav class="tabs" aria-label="Primary">
-      <button class="tab active" data-tab="journal" aria-selected="true">01 <span>Journal</span></button>
-      <button class="tab" data-tab="web" aria-selected="false">02 <span>The Web</span></button>
-      <button class="tab" data-tab="packs" aria-selected="false">03 <span>Packs</span></button>
-      <button class="tab" data-tab="library" aria-selected="false">04 <span>Library</span></button>
-    </nav>
-    <main>
-      <section id="tab-journal" class="screen active" aria-labelledby="journal-heading">
-        <div class="section-top"><div><div class="eyebrow">PRIVATE ARCHIVE / NO ACCOUNT REQUIRED</div><h1 id="journal-heading">The journal<span class="period">.</span></h1><p>Write what you remember. Name what returns. Let the associations remain open.</p></div><div class="counter" id="dream-count">0 ENTRIES</div></div>
-        <div class="two-col">
-          <form id="dream-form" class="panel" autocomplete="off">
-            <div class="panel-heading">COMPOSE AN ENTRY <span>✳</span></div>
-            <input id="dream-id" type="hidden">
-            <label for="dream-title">TITLE</label><input required id="dream-title" maxlength="120" placeholder="The staircase beneath the house">
-            <label for="dream-date">DATE</label><input required id="dream-date" type="date">
-            <label for="dream-body">THE DREAM</label><textarea required id="dream-body" rows="7" maxlength="12000" placeholder="I remember a door, a room, a familiar voice…"></textarea>
-            <div class="divider-label">OPTIONAL ANNOTATIONS <span>Use comma-separated terms</span></div>
-            <div class="field-grid">
-              <div><label for="dream-objects">OBJECTS / PLACES</label><input id="dream-objects" placeholder="staircase, ocean, key"></div>
-              <div><label for="dream-characters">CHARACTERS</label><input id="dream-characters" placeholder="stranger, mother"></div>
-              <div><label for="dream-themes">THEMES</label><input id="dream-themes" placeholder="loss, transformation"></div>
-              <div><label for="dream-narrative">NARRATIVE ACTIONS</label><input id="dream-narrative" placeholder="descent, return"></div>
-              <div class="full"><label for="dream-affect">EMOTIONAL TONE</label><input id="dream-affect" placeholder="wonder, fear, longing"></div>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#0c0d13" />
+    <meta
+      name="description"
+      content="DreamWeb is an open instrument for exploring personal dreams through art, mythology, and interpretive lenses."
+    />
+    <title>DreamWeb — An open instrument of interpretation</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="module" src="./src/app.js"></script>
+  </head>
+  <body>
+    <div class="shell">
+      <header class="masthead">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">✧</span>
+          <div>
+            <strong>dreamweb<span class="period">.</span></strong
+            ><small>DREAM INTERPRETATION CLUB OF ALABAMA</small>
+          </div>
+        </div>
+        <div class="header-right">
+          <span class="status-dot"></span> LOCAL-FIRST ALPHA
+          <span class="version">v0.2</span>
+        </div>
+      </header>
+      <nav class="tabs" aria-label="Primary">
+        <button class="tab active" data-tab="journal" aria-selected="true">
+          01 <span>Journal</span>
+        </button>
+        <button class="tab" data-tab="web" aria-selected="false">
+          02 <span>The Web</span>
+        </button>
+        <button class="tab" data-tab="packs" aria-selected="false">
+          03 <span>Packs</span>
+        </button>
+        <button class="tab" data-tab="library" aria-selected="false">
+          04 <span>Library</span>
+        </button>
+      </nav>
+      <main>
+        <section
+          id="tab-journal"
+          class="screen active"
+          aria-labelledby="journal-heading"
+        >
+          <div class="section-top">
+            <div>
+              <div class="eyebrow">PRIVATE ARCHIVE / NO ACCOUNT REQUIRED</div>
+              <h1 id="journal-heading">
+                The journal<span class="period">.</span>
+              </h1>
+              <p>
+                Write what you remember. Name what returns. Let the associations
+                remain open.
+              </p>
             </div>
-            <div class="actions"><button class="button primary" type="submit" id="save-dream">Save dream <span>↗</span></button><button class="button secondary" type="button" id="reset-dream">Clear form</button></div>
-          </form>
-          <aside class="panel">
-            <div class="panel-heading">YOUR ARCHIVE <span>◈</span></div>
-            <div id="dream-list" class="entry-list"></div>
-            <div class="archive-tools">
-              <button class="button secondary" id="export-dreams" type="button">↓ Export JSON</button>
-              <label class="button secondary file-button" for="import-dreams">↑ Import JSON</label>
-              <input class="visually-hidden" type="file" id="import-dreams" accept=".json,application/json">
+            <div class="counter" id="dream-count">0 ENTRIES</div>
+          </div>
+          <div class="launch">
+            <div>
+              <div class="eyebrow">START EXPLORING</div>
+              <p>
+                Bring a journal or explore three fictional dreams in a separate
+                sandbox.
+              </p>
             </div>
-            <p class="small-note">Entries are saved only in this browser and are not encrypted. Export a backup if you value them.</p>
-          </aside>
-        </div>
-      </section>
-      <section id="tab-web" class="screen" aria-labelledby="web-heading" hidden>
-        <div class="section-top"><div><div class="eyebrow">A CARTOGRAPHY OF ASSOCIATIONS</div><h1 id="web-heading">The web<span class="period">.</span></h1><p>Connections are invitations to interpretation, never assertions of hidden truth.</p></div></div>
-        <div class="web-layout">
-          <div class="panel graph-panel"><div class="panel-heading">RELATIONAL ATLAS <span id="graph-stats">0 CONNECTIONS</span></div><div class="graph-legend"><span><i class="legend-dream"></i> DREAMS</span><span><i class="legend-story"></i> CULTURAL STORIES</span></div><div id="graph-area" class="graph-area" aria-label="Interactive graph of dream and story connections"></div></div>
-          <div class="panel interpretation-panel"><div class="panel-heading">READINGS <span>↗</span></div><div id="connection-list"></div></div>
-        </div>
-      </section>
-      <section id="tab-packs" class="screen" aria-labelledby="packs-heading" hidden>
-        <div class="section-top"><div><div class="eyebrow">THE LENSES THROUGH WHICH WE SEE</div><h1 id="packs-heading">Interpretive packs<span class="period">.</span></h1><p>Different traditions illuminate different patterns. Every lens is partial.</p></div></div>
-        <div class="two-col">
-          <div class="panel"><div class="panel-heading">INSTALLED PACKS <span>⊕</span></div><div id="pack-list"></div><label class="button secondary file-button import-pack-button" for="import-pack">+ Import JSON pack</label><input id="import-pack" class="visually-hidden" type="file" accept=".json,application/json"><p class="small-note">Imported packs are data only; they do not execute code. Inspect their contents and sources before trusting them.</p></div>
-          <div class="panel"><div class="panel-heading">SIMILARITY PARAMETERS <span>≋</span></div><p class="muted">Adjust how strongly each dimension influences ranking. A zero weight excludes it.</p><div id="weight-controls"></div><button class="button secondary" type="button" id="reset-weights">Reset weights</button><p class="small-note">Scores reflect deterministic annotation overlap, not psychological confidence or probability.</p></div>
-        </div>
-      </section>
-      <section id="tab-library" class="screen" aria-labelledby="library-heading" hidden>
-        <div class="section-top"><div><div class="eyebrow">SOURCES / IMAGES / STORIES / SYMBOLS</div><h1 id="library-heading">The library<span class="period">.</span></h1><p>Follow associations back to the texts and traditions that inspired them.</p></div></div>
-        <div class="panel"><div class="library-tools"><label for="library-search">SEARCH THE ACTIVE PACK</label><input id="library-search" placeholder="Search titles, motifs, themes, sources…"></div><div id="library-list" class="library-list"></div></div>
-      </section>
-    </main>
-    <footer><span>DREAMWEB / DICoA</span><span>NO SOVEREIGN INTERPRETATION · ALL STORIES ARE OPEN</span><span><a href="https://github.com/theafairfax/dreamweb" target="_blank" rel="noopener noreferrer">SOURCE ↗</a></span></footer>
-  </div>
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
-</body>
+            <button class="button primary" id="upload">
+              Import PDF / DOCX / TXT</button
+            ><input hidden id="document" type="file" accept=".pdf,.docx,.txt" />
+            <button class="button secondary" id="demo">
+              Explore examples ↗
+            </button>
+          </div>
+          <dialog id="preview">
+            <form id="review">
+              <div class="panel-heading">
+                REVIEW JOURNAL
+                <button type="button" class="icon-btn" id="cancel">
+                  Cancel
+                </button>
+              </div>
+              <p>
+                Check the extracted wording and dates. Add a date on its own
+                line to separate entries. Undated passages need a date before
+                saving.
+              </p>
+              <textarea
+                id="raw"
+                rows="6"
+                aria-label="Extracted text"
+              ></textarea>
+              <select id="order" aria-label="Ambiguous date order">
+                <option value="DMY">Day first (DD/MM/YYYY)</option>
+                <option value="MDY">Month first (MM/DD/YYYY)</option>
+              </select>
+              <button class="button secondary" id="split" type="button">
+                Rebuild drafts from text
+              </button>
+              <p id="notice" role="status"></p>
+              <div id="drafts"></div>
+              <div class="actions">
+                <button class="button primary">Add selected dreams</button
+                ><button
+                  type="button"
+                  class="button secondary"
+                  id="draft-export"
+                >
+                  Download selected JSON
+                </button>
+              </div>
+            </form>
+          </dialog>
+          <div class="two-col">
+            <form id="dream-form" class="panel" autocomplete="off">
+              <div class="panel-heading">COMPOSE AN ENTRY <span>✳</span></div>
+              <input id="dream-id" type="hidden" />
+              <label for="dream-title">TITLE</label
+              ><input
+                required
+                id="dream-title"
+                maxlength="120"
+                placeholder="The staircase beneath the house"
+              />
+              <label for="dream-date">DATE</label
+              ><input required id="dream-date" type="date" />
+              <label for="dream-body">THE DREAM</label
+              ><textarea
+                required
+                id="dream-body"
+                rows="7"
+                maxlength="12000"
+                placeholder="I remember a door, a room, a familiar voice…"
+              ></textarea>
+              <div class="divider-label">
+                OPTIONAL ANNOTATIONS
+                <span
+                  >Comma-separated · blank fields get suggestions on save</span
+                >
+              </div>
+              <p class="muted">
+                Review suggestions to edit or remove them before saving.
+              </p>
+              <button class="icon-btn" id="suggest" type="button">
+                Review suggestions
+              </button>
+              <label
+                ><input id="auto" type="checkbox" checked /> Suggest missing
+                tags on save</label
+              >
+              <div class="field-grid">
+                <div>
+                  <label for="dream-objects">OBJECTS / PLACES</label
+                  ><input
+                    id="dream-objects"
+                    placeholder="staircase, ocean, key"
+                  />
+                </div>
+                <div>
+                  <label for="dream-characters">CHARACTERS</label
+                  ><input
+                    id="dream-characters"
+                    placeholder="stranger, mother"
+                  />
+                </div>
+                <div>
+                  <label for="dream-themes">THEMES</label
+                  ><input
+                    id="dream-themes"
+                    placeholder="loss, transformation"
+                  />
+                </div>
+                <div>
+                  <label for="dream-narrative">NARRATIVE ACTIONS</label
+                  ><input id="dream-narrative" placeholder="descent, return" />
+                </div>
+                <div class="full">
+                  <label for="dream-affect">EMOTIONAL TONE</label
+                  ><input
+                    id="dream-affect"
+                    placeholder="wonder, fear, longing"
+                  />
+                </div>
+              </div>
+              <div class="actions">
+                <button class="button primary" type="submit" id="save-dream">
+                  Save dream <span>↗</span></button
+                ><button
+                  class="button secondary"
+                  type="button"
+                  id="reset-dream"
+                >
+                  Clear form
+                </button>
+              </div>
+            </form>
+            <aside class="panel">
+              <div class="panel-heading">YOUR ARCHIVE <span>◈</span></div>
+              <div id="dream-list" class="entry-list"></div>
+              <div class="archive-tools">
+                <button
+                  class="button secondary"
+                  id="export-dreams"
+                  type="button"
+                >
+                  ↓ Export JSON
+                </button>
+                <label class="button secondary file-button" for="import-dreams"
+                  >↑ Import JSON</label
+                >
+                <input
+                  class="visually-hidden"
+                  type="file"
+                  id="import-dreams"
+                  accept=".json,application/json"
+                />
+              </div>
+              <p class="small-note">
+                Entries are saved only in this browser and are not encrypted.
+                Export a backup if you value them.
+              </p>
+            </aside>
+          </div>
+        </section>
+        <section
+          id="tab-web"
+          class="screen"
+          aria-labelledby="web-heading"
+          hidden
+        >
+          <div class="section-top">
+            <div>
+              <div class="eyebrow">A CARTOGRAPHY OF ASSOCIATIONS</div>
+              <h1 id="web-heading">The web<span class="period">.</span></h1>
+              <p>
+                Connections are invitations to interpretation, never assertions
+                of hidden truth.
+              </p>
+            </div>
+          </div>
+          <div class="launch">
+            <select id="lens" aria-label="Active pack"></select
+            ><select id="focus" aria-label="Center atlas on a dream"></select
+            ><button id="drift" class="button secondary">Pause motion</button
+            ><button class="button secondary" id="exit" hidden>
+              Exit examples
+            </button>
+          </div>
+          <div class="web-layout">
+            <div class="panel graph-panel">
+              <div class="panel-heading">
+                RELATIONAL ATLAS <span id="graph-stats">0 CONNECTIONS</span>
+              </div>
+              <div class="graph-legend">
+                <span><i class="legend-dream"></i> DREAMS</span
+                ><span><i class="legend-story"></i> STORIES</span
+                ><span style="color: var(--green)">◆ MOTIFS</span>
+              </div>
+              <div
+                id="graph-area"
+                class="graph-area"
+                aria-label="Interactive graph of dream and story connections"
+              ></div>
+            </div>
+            <div class="panel interpretation-panel">
+              <div class="panel-heading">READINGS <span>↗</span></div>
+              <div id="connection-list"></div>
+            </div>
+          </div>
+          <section class="panel portrait">
+            <div class="panel-heading">
+              PERSONAL MYTHOLOGY / ARCHIVE PORTRAIT
+            </div>
+            <div id="portrait"></div>
+          </section>
+        </section>
+        <section
+          id="tab-packs"
+          class="screen"
+          aria-labelledby="packs-heading"
+          hidden
+        >
+          <div class="section-top">
+            <div>
+              <div class="eyebrow">THE LENSES THROUGH WHICH WE SEE</div>
+              <h1 id="packs-heading">
+                Interpretive packs<span class="period">.</span>
+              </h1>
+              <p>
+                Different traditions illuminate different patterns. Every lens
+                is partial.
+              </p>
+            </div>
+          </div>
+          <div class="two-col">
+            <div class="panel">
+              <div class="panel-heading">INSTALLED PACKS <span>⊕</span></div>
+              <div id="pack-list"></div>
+              <label
+                class="button secondary file-button import-pack-button"
+                for="import-pack"
+                >+ Import JSON pack</label
+              ><input
+                id="import-pack"
+                class="visually-hidden"
+                type="file"
+                accept=".json,application/json"
+              />
+              <p class="small-note">
+                Imported packs are data only; they do not execute code. Inspect
+                their contents and sources before trusting them.
+              </p>
+            </div>
+            <div class="panel">
+              <div class="panel-heading">
+                SIMILARITY PARAMETERS <span>≋</span>
+              </div>
+              <p class="muted">
+                Adjust how strongly each dimension influences ranking. A zero
+                weight excludes it.
+              </p>
+              <div id="weight-controls"></div>
+              <button class="button secondary" type="button" id="reset-weights">
+                Reset weights
+              </button>
+              <p class="small-note">
+                Scores reflect deterministic annotation overlap, not
+                psychological confidence or probability.
+              </p>
+            </div>
+          </div>
+        </section>
+        <section
+          id="tab-library"
+          class="screen"
+          aria-labelledby="library-heading"
+          hidden
+        >
+          <div class="section-top">
+            <div>
+              <div class="eyebrow">SOURCES / IMAGES / STORIES / SYMBOLS</div>
+              <h1 id="library-heading">
+                The library<span class="period">.</span>
+              </h1>
+              <p>
+                Follow associations back to the texts and traditions that
+                inspired them.
+              </p>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="library-tools">
+              <label for="library-search">SEARCH THE ACTIVE PACK</label
+              ><input
+                id="library-search"
+                placeholder="Search titles, motifs, themes, sources…"
+              />
+            </div>
+            <div id="library-list" class="library-list"></div>
+          </div>
+        </section>
+      </main>
+      <footer>
+        <span>DREAMWEB / DICoA</span
+        ><span>NO SOVEREIGN INTERPRETATION · ALL STORIES ARE OPEN</span
+        ><span
+          ><a
+            href="https://github.com/theafairfax/dreamweb"
+            target="_blank"
+            rel="noopener noreferrer"
+            >SOURCE ↗</a
+          ></span
+        >
+      </footer>
+    </div>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </body>
 </html>
